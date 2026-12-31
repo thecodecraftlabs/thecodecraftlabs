@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Code Craft Labs — Your Tech, Web &amp; AI Automation Buddy</title>
-  <meta name="description" content="The Code Craft Labs builds high-converting Websites, Technical &amp; Local SEO, Instagram/WhatsApp AI Automations (n8n), Viral Reels Editing, and Modern Brand Logos for Indian &amp; Global Businesses." />
-  <meta name="keywords" content="web development India, AI automation, n8n Instagram automation, SEO services, logo design, reels editing, CRM automation, CodeCraft Labs, Satyam Shrivastava" />
-  <meta property="og:title" content="The Code Craft Labs — Tech, Web &amp; AI Automation Agency" />
-  <meta property="og:description" content="Websites • SEO • AI Automations • Reels Editing • Logos — Built to grow your business on autopilot." />
+  <title>The Code Craft Labs — Web, SEO, CRM &amp; AI Automation Agency</title>
+  <meta name="description" content="The Code Craft Labs builds high-converting Websites, Technical &amp; Local SEO, HubSpot CRM &amp; n8n AI Automations, Viral Reels Editing, and Modern Brand Logos for Indian &amp; Global Businesses." />
+  <meta name="keywords" content="web development India, SEO, HubSpot CRM, AI automation, n8n Instagram automation, landing pages, reels editing, logo design, branding, The Code Craft Labs" />
+  <meta property="og:title" content="The Code Craft Labs — High-End Web, SEO &amp; AI Automation Systems" />
+  <meta property="og:description" content="Websites • Maintenance • SEO • HubSpot CRM • AI Automations • Reels Editing • Logos" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0C10" />
 
@@ -15,7 +15,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Organization JSON-LD Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,24 +24,25 @@
     "founder": { "@type": "Person", "name": "Satyam Shrivastava" },
     "email": "thecodecraft97G@gmail.com",
     "telephone": "+919074827704",
-    "description": "Web Development, Technical & Local SEO, AI Workflow Automation, Reels Editing, and Logo Design agency."
+    "description": "High-end Websites, Landing Pages, Speed & Security, HubSpot CRM, Technical & Local SEO, AI Automations, Viral Reels Editing, and Brand Logo Design."
   }
   </script>
 
   <style>
     :root {
       --bg: #0A0C10;
-      --bg-soft: #10131A;
+      --bg-2: #0F131B;
       --card: #131722;
-      --card-hover: #171C29;
+      --card-hover: #181D2B;
       --border: rgba(255, 255, 255, 0.09);
       --yellow: #FFE600;
       --coral: #FF4B3A;
+      --cyan: #00EAFF;
       --green: #2ED573;
       --text: #F8F9FC;
       --muted: #9AA4B8;
       --radius: 22px;
-      --max: 1180px;
+      --max: 1200px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,8 +55,8 @@
       line-height: 1.6;
       overflow-x: hidden;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
       background-size: 64px 64px;
     }
 
@@ -68,27 +68,41 @@
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--yellow), var(--coral));
+      z-index: 1200;
+      transition: width 0.08s linear;
+    }
+
     /* Ambient Glow */
     .bg-glow {
       position: fixed;
-      inset: -10% -10% auto -10%;
-      height: 520px;
+      inset: -12% -10% auto -10%;
+      height: 560px;
       background:
-        radial-gradient(ellipse 42% 55% at 50% 0%, rgba(255, 230, 0, 0.14), transparent 70%),
-        radial-gradient(ellipse 35% 45% at 80% 15%, rgba(255, 75, 58, 0.10), transparent 70%);
+        radial-gradient(ellipse 40% 55% at 50% 0%, rgba(255, 230, 0, 0.13), transparent 72%),
+        radial-gradient(ellipse 35% 45% at 85% 20%, rgba(255, 75, 58, 0.10), transparent 70%),
+        radial-gradient(ellipse 30% 40% at 15% 25%, rgba(0, 234, 255, 0.07), transparent 70%);
       pointer-events: none;
       z-index: 0;
     }
 
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
 
+    /* Scroll Reveal Animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
     /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 999;
-      background: rgba(10, 12, 16, 0.86);
-      backdrop-filter: blur(16px);
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -96,28 +110,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      height: 76px;
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.12rem;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.12rem; }
 
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+    .logo-shell {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      overflow: hidden;
       background: #0D1016;
       border: 1.5px solid rgba(255, 230, 0, 0.55);
+      box-shadow: 0 0 18px rgba(255, 230, 0, 0.18);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 18px rgba(255, 230, 0, 0.18);
       flex-shrink: 0;
+    }
+
+    .logo-shell video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-name span { color: var(--yellow); }
@@ -125,12 +143,11 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.95rem;
+      gap: 24px;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--muted);
     }
-
     .nav-links a:hover { color: var(--text); }
 
     .nav-cta {
@@ -156,16 +173,13 @@
     }
 
     /* HERO */
-    .hero {
-      padding: 96px 0 72px;
-      text-align: center;
-    }
+    .hero { padding: 88px 0 64px; text-align: center; }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       background: rgba(255, 230, 0, 0.08);
       border: 1px solid rgba(255, 230, 0, 0.35);
@@ -176,34 +190,31 @@
       text-transform: uppercase;
       margin-bottom: 24px;
     }
-
     .eyebrow .dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--coral);
       box-shadow: 0 0 10px var(--coral);
       animation: pulse 1.8s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
+      50% { transform: scale(1.38); opacity: 0.6; }
     }
 
     .hero h1 {
       font-size: clamp(2.3rem, 6vw, 4.4rem);
       line-height: 1.07;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto 22px;
       font-weight: 800;
     }
-
-    .hero h1 .hl-yellow { color: var(--yellow); }
-    .hero h1 .hl-coral { color: var(--coral); }
+    .hl-yellow { color: var(--yellow); }
+    .hl-coral { color: var(--coral); }
 
     .hero p {
-      font-size: clamp(1.02rem, 2.2vw, 1.24rem);
+      font-size: clamp(1rem, 2.2vw, 1.22rem);
       color: var(--muted);
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto 36px;
     }
 
@@ -220,46 +231,31 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 15px 28px;
+      padding: 14px 28px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       border: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       font-family: inherit;
     }
-
-    .btn-primary {
-      background: var(--yellow);
-      color: #0A0C10;
-    }
+    .btn-primary { background: var(--yellow); color: #0A0C10; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255, 230, 0, 0.28); }
-
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
-
-    .btn-coral {
-      background: var(--coral);
-      color: #fff;
-    }
+    .btn-coral { background: var(--coral); color: #fff; }
     .btn-coral:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255, 75, 58, 0.3); }
-
     .btn-full { width: 100%; }
 
-    /* STATS STRIP */
+    /* STATS */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
     }
-
     .stat {
       background: rgba(19, 23, 34, 0.85);
       border: 1px solid var(--border);
@@ -274,17 +270,17 @@
       margin-top: 64px;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(16, 19, 26, 0.9);
-      padding: 16px 0;
+      background: rgba(16, 19, 26, 0.92);
+      padding: 15px 0;
       overflow: hidden;
       white-space: nowrap;
     }
     .marquee-track {
       display: inline-flex;
       gap: 44px;
-      animation: scroll 26s linear infinite;
+      animation: scroll 28s linear infinite;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
@@ -296,9 +292,8 @@
     }
 
     /* SECTIONS */
-    section { padding: 88px 0; }
-
-    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 52px; }
+    section { padding: 86px 0; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 48px; }
     .sec-tag {
       color: var(--yellow);
       font-size: 0.8rem;
@@ -308,143 +303,14 @@
       margin-bottom: 10px;
       display: block;
     }
-    .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; margin-bottom: 14px; }
+    .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; margin-bottom: 12px; }
     .sec-head p { color: var(--muted); font-size: 1.02rem; }
-
-    /* BENTO SERVICES */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .card:hover { transform: translateY(-6px); border-color: rgba(255, 230, 0, 0.45); background: var(--card-hover); }
-    .card.span-2 { grid-column: span 2; }
-
-    .icon-box {
-      width: 52px; height: 52px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      margin-bottom: 18px;
-      background: rgba(255, 230, 0, 0.12);
-      border: 1px solid rgba(255, 230, 0, 0.28);
-    }
-    .icon-box.coral { background: rgba(255, 75, 58, 0.12); border-color: rgba(255, 75, 58, 0.32); }
-    .icon-box.green { background: rgba(46, 213, 115, 0.12); border-color: rgba(46, 213, 115, 0.32); }
-
-    .card h3 { font-size: 1.28rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    /* AUTOMATION KEYWORD PIPELINE */
-    .pipeline-box {
-      background: linear-gradient(145deg, #131722, #0E1118);
-      border: 1px solid rgba(255, 230, 0, 0.28);
-      border-radius: 28px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .kw-list { display: flex; flex-direction: column; gap: 12px; }
-    .kw-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-    }
-    .kw-badge {
-      background: var(--coral);
-      color: #fff;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      flex-shrink: 0;
-    }
-    .kw-badge.yellow { background: var(--yellow); color: #0A0C10; }
-    .kw-item span { font-size: 0.92rem; color: var(--muted); text-align: right; }
-
-    /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .project-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .project-card:hover { transform: translateY(-6px); border-color: var(--yellow); }
-    .proj-type { font-size: 0.78rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.08em; }
-    .project-card h3 { font-size: 1.38rem; margin: 6px 0 8px; }
-    .project-card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* PRICING */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .price-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .price-card.featured {
-      border: 2px solid var(--yellow);
-      background: linear-gradient(180deg, rgba(255, 230, 0, 0.07), #131722 45%);
-      transform: scale(1.02);
-    }
-    .price-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--green); letter-spacing: 0.08em; }
-    .price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 2.15rem; font-weight: 800; color: var(--text); }
-    .price-amount small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
-    .price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.93rem; flex: 1; }
-    .price-list li::before { content: "✓ "; color: var(--yellow); font-weight: 800; }
 
     /* ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 44px;
+      gap: 40px;
       align-items: center;
       background: var(--card);
       border: 1px solid var(--border);
@@ -456,20 +322,224 @@
       aspect-ratio: 4 / 4.4;
       object-fit: cover;
       border-radius: 20px;
-      border: 1px solid rgba(255, 230, 0, 0.35);
+      border: 1.5px solid rgba(255, 230, 0, 0.35);
       background: #0D1016;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
 
-    /* TESTIMONIALS */
-    .test-grid {
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* SERVICES WITH EXISTING PHOTOS */
+    .services-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
-    .stars { color: var(--yellow); font-size: 1rem; margin-bottom: 10px; letter-spacing: 2px; }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(255, 230, 0, 0.5); }
+
+    .svc-media {
+      position: relative;
+      height: 175px;
+      background: linear-gradient(135deg, #161B29, #0D1016);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .svc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .service-card:hover .svc-media img { transform: scale(1.06); }
+    .svc-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(19, 23, 34, 0.92), transparent 60%);
+    }
+    .svc-emoji {
+      position: absolute;
+      bottom: 12px;
+      left: 16px;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(10, 12, 16, 0.9);
+      border: 1px solid rgba(255, 230, 0, 0.45);
+    }
+    .svc-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .svc-body h3 { font-size: 1.24rem; }
+    .svc-body p { color: var(--muted); font-size: 0.93rem; flex: 1; }
+
+    /* AUTOMATION PIPELINE */
+    .pipeline-box {
+      background: linear-gradient(145deg, #131722, #0D1016);
+      border: 1px solid rgba(255, 230, 0, 0.3);
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .kw-list { display: flex; flex-direction: column; gap: 12px; }
+    .kw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 18px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .kw-item:hover, .kw-item.active { border-color: var(--yellow); background: rgba(255, 230, 0, 0.06); }
+    .kw-badge {
+      background: var(--coral);
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+    .kw-badge.yellow { background: var(--yellow); color: #0A0C10; }
+    .kw-item span { font-size: 0.92rem; color: var(--muted); text-align: right; }
+
+    .dm-preview {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: #0A0C10;
+      border: 1px solid rgba(46, 213, 115, 0.35);
+      font-size: 0.9rem;
+      color: #E6F8EC;
+    }
+    .dm-preview small { display: block; color: var(--green); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+
+    /* PROJECTS + FILTER */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--yellow); color: #0A0C10; border-color: var(--yellow); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--yellow); }
+    .project-card.hidden { display: none; }
+    .proj-type { font-size: 0.76rem; font-weight: 700; color: var(--yellow); text-transform: uppercase; letter-spacing: 0.08em; }
+    .proj-badge-live {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 0.7rem;
+      color: var(--green);
+      background: rgba(46, 213, 115, 0.12);
+      border: 1px solid rgba(46, 213, 115, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .project-card h3 { font-size: 1.28rem; margin: 8px 0 8px; }
+    .project-card p { color: var(--muted); font-size: 0.92rem; }
+
+    /* PRICING */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--yellow);
+      background: linear-gradient(180deg, rgba(255, 230, 0, 0.08), #131722 45%);
+      transform: scale(1.02);
+    }
+    .price-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--green); letter-spacing: 0.08em; }
+    .price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 2.1rem; font-weight: 800; }
+    .price-amount small { font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .price-list li::before { content: "✓ "; color: var(--yellow); font-weight: 800; }
+
+    /* TESTIMONIALS */
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .test-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .stars { color: var(--yellow); letter-spacing: 2px; margin-bottom: 10px; }
+
+    /* HIRING ROLES */
+    .roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
+    .job-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .job-box:hover { border-color: var(--yellow); transform: translateY(-4px); }
+    .job-box h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .job-box p { color: var(--muted); font-size: 0.9rem; }
 
     /* FAQ */
-    .faq-wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-wrap { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details.faq-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -483,12 +553,8 @@
     details.faq-item[open] summary::after { content: "−"; }
     details.faq-item p { margin-top: 12px; color: var(--muted); font-size: 0.94rem; }
 
-    /* FORMS & HIRING */
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
+    /* FORMS */
+    .dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .form-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -500,7 +566,7 @@
     input, textarea, select {
       width: 100%;
       padding: 14px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: #0A0C10;
@@ -519,27 +585,12 @@
       color: var(--muted);
       font-size: 0.92rem;
     }
-    .foot-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 
     /* FLOATING BUTTONS */
-    .floating {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 999;
-    }
+    .floating { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 999; }
     .float-btn {
-      width: 54px;
-      height: 54px;
+      width: 54px; height: 54px;
       border-radius: 50%;
       display: grid;
       place-items: center;
@@ -554,9 +605,8 @@
     .mail { background: var(--coral); }
 
     /* RESPONSIVE */
-    @media (max-width: 960px) {
-      .bento, .pricing-grid, .test-grid { grid-template-columns: repeat(2, 1fr); }
-      .card.span-2 { grid-column: span 2; }
+    @media (max-width: 980px) {
+      .services-grid, .projects-grid, .pricing-grid, .test-grid, .roles-grid { grid-template-columns: repeat(2, 1fr); }
       .pipeline-box, .about-grid, .dual-grid { grid-template-columns: 1fr; }
       .price-card.featured { transform: none; }
     }
@@ -565,9 +615,7 @@
       .nav-links {
         display: none;
         position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
+        top: 76px; left: 0; right: 0;
         background: #0D1016;
         border-bottom: 1px solid var(--border);
         flex-direction: column;
@@ -576,38 +624,42 @@
       }
       .nav-links.active { display: flex; }
       .menu-btn { display: grid; place-items: center; }
-      .hero { padding: 68px 0 48px; }
+      .hero { padding: 64px 0 44px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
-      .bento, .projects-grid, .pricing-grid, .test-grid { grid-template-columns: 1fr; }
-      .card.span-2 { grid-column: span 1; }
+      .services-grid, .projects-grid, .pricing-grid, .test-grid, .roles-grid { grid-template-columns: 1fr; }
       .pipeline-box, .about-grid, .form-card { padding: 24px; }
       .kw-item { flex-direction: column; align-items: flex-start; }
       .kw-item span { text-align: left; }
-      section { padding: 64px 0; }
+      section { padding: 62px 0; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="bg-glow"></div>
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR (Keeps original animated MP4 logo + SVG fallback) -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <div class="brand-icon" aria-label="CodeCraft Labs Logo">
-          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="logo-shell" aria-label="The Code Craft Labs Logo">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M24 18L10 32L24 46" stroke="#FFE600" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M40 18L54 32L40 46" stroke="#FFE600" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M36 12L28 52" stroke="#FF4B3A" stroke-width="5.5" stroke-linecap="round"/>
           </svg>
+          <video autoplay loop muted playsinline onerror="this.style.display='none';">
+            <source src="https://thecodecraftlabs.github.io/thecodecraftlabs/codecraftlologo.mp4" type="video/mp4" />
+          </video>
         </div>
-        <div class="brand-name">CodeCraft<span>Labs</span></div>
+        <div class="brand-name">The Code Craft <span>Labs</span></div>
       </a>
 
       <nav class="nav-links" id="navMenu">
+        <a href="#about" onclick="closeMenu()">About</a>
         <a href="#services" onclick="closeMenu()">Services</a>
-        <a href="#automation" onclick="closeMenu()">AI Automation</a>
-        <a href="#projects" onclick="closeMenu()">Work</a>
+        <a href="#automation" onclick="closeMenu()">AI Auto-DM</a>
+        <a href="#projects" onclick="closeMenu()">Clients</a>
         <a href="#pricing" onclick="closeMenu()">Pricing</a>
         <a href="#hiring" onclick="closeMenu()">Hiring</a>
         <a href="#contact" class="nav-cta" onclick="closeMenu()">Book Free Audit</a>
@@ -617,13 +669,516 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <main>
+    <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="eyebrow"><span class="dot"></span> Your Tech &amp; AI Buddy • 2027 Ready</div>
-        <h1>Build Fast Websites. <span class="hl-yellow">Automate</span> Leads. Go <span class="hl-coral">Viral.</span></h1>
-        <p>From high-converting Websites &amp; Google SEO to n8n AI Automations, Viral Reels Editing, and Modern Brand Logos — everything your business needs under one roof.</p>
+        <div class="eyebrow"><span class="dot"></span> Your Tech &amp; AI Buddy • Demo Available</div>
+        <h1>We Build High-End Websites, <span class="hl-yellow">Automate</span> Leads &amp; Make Brands <span class="hl-coral">Go Viral.</span></h1>
+        <p>Premium Websites • Landing Pages • Maintenance • Speed &amp; Security • HubSpot CRM • Technical &amp; Local SEO • n8n AI Automations • Viral Reels Editing • Logo Design</p>
 
         <div class="hero-actions">
-          <a href="https://api.whatsapp.com/send?phone=919074827704&text=Hi%20Satyam!%20I%20want%20to%
+          <a href="https://api.whatsapp.com/send?phone=919074827704&text=Hi%20Satyam!%20I%20want%20to%20build%20with%20The%20Code%20Craft%20Labs." target="_blank" rel="noopener" class="btn btn-primary">💬 Chat on WhatsApp</a>
+          <a href="#projects" class="btn btn-secondary">View Client Work →</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>6+ Yrs</strong><span>Web &amp; Tech Experience</span></div>
+          <div class="stat"><strong>90+</strong><span>PageSpeed Targets</span></div>
+          <div class="stat"><strong>24×7</strong><span>Official Meta Auto-DM</span></div>
+          <div class="stat"><strong>5+ Live</strong><span>Active Client Domains</span></div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span><b>★</b> Website Development</span>
+          <span><b>★</b> Landing Pages</span>
+          <span><b>★</b> Speed &amp; Security</span>
+          <span><b>★</b> HubSpot &amp; CRM</span>
+          <span><b>★</b> Local &amp; Technical SEO</span>
+          <span><b>★</b> n8n AI Automation</span>
+          <span><b>★</b> Viral Reels Editing</span>
+          <span><b>★</b> Logo &amp; Branding</span>
+          <span><b>★</b> Website Development</span>
+          <span><b>★</b> Landing Pages</span>
+          <span><b>★</b> Speed &amp; Security</span>
+          <span><b>★</b> HubSpot &amp; CRM</span>
+          <span><b>★</b> Local &amp; Technical SEO</span>
+          <span><b>★</b> n8n AI Automation</span>
+          <span><b>★</b> Viral Reels Editing</span>
+          <span><b>★</b> Logo &amp; Branding</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT FOUNDER (Original photo preserved) -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="about-grid">
+          <img class="founder-img" src="https://i.ibb.co/KxS8h8dc/satyam-digital.jpg" alt="Satyam Shrivastava — Founder of The Code Craft Labs" onerror="this.style.opacity='0.2';" />
+          <div>
+            <span class="sec-tag">About The Code Craft Labs</span>
+            <h2 style="font-size: clamp(1.8rem, 3.5vw, 2.55rem); margin-bottom: 14px;">Meet Satyam — Founder &amp; Your Tech Buddy</h2>
+            <p style="color: var(--muted); margin-bottom: 14px;">I specialize in building <strong>high-performance, automated digital systems</strong> for businesses across India and the US — working with <strong>Healthcare / Telehealth SaaS, Clinics, Real Estate, Hotels, E-commerce, Conferences, and Local Service Brands</strong>.</p>
+            <p style="color: var(--muted); margin-bottom: 22px;">From fast websites, HubSpot CRM &amp; SEO to n8n Instagram Auto-DM, viral Reels editing, and bold brand logos — our mission is simple: <strong>Make your business run on autopilot.</strong></p>
+            <div class="chip-row">
+              <span class="chip">WordPress &amp; Core PHP</span>
+              <span class="chip">Technical SEO &amp; GSC</span>
+              <span class="chip">HubSpot CRM</span>
+              <span class="chip">n8n + Meta API</span>
+              <span class="chip">Python &amp; FFmpeg</span>
+              <span class="chip">Branding &amp; Reels</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (All original i.ibb.co images preserved + new agency services added!) -->
+    <section id="services" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Our Services</span>
+          <h2>Everything Your Business Needs Under One Roof</h2>
+          <p>Websites, speed, SEO, CRM, AI automation, viral reels, and logo branding — designed to drive leads and revenue.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="svc-media">
+              <img src="https://i.ibb.co/YmVnwB3/webdev.webp" alt="Web Development &amp; Maintenance" loading="lazy" />
+              <div class="svc-emoji">💻</div>
+            </div>
+            <div class="svc-body">
+              <h3>Web Development &amp; Maintenance</h3>
+              <p>High-speed, secure WordPress, Core PHP, SaaS, and custom responsive websites with ongoing maintenance and WhatsApp integration.</p>
+              <div class="chip-row"><span class="chip">Mobile-First</span><span class="chip">Custom Code</span></div>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="svc-media">
+              <img src="https://i.ibb.co/pjMXBwgb/load-153679281.webp" alt="High-Converting Landing Pages" loading="lazy" />
+              <div class="svc-emoji">🚀</div>
+            </div>
+            <div class="svc-body">
+              <h3>Landing Pages &amp; Funnels</h3>
+              <p>Conversion-focused landing pages engineered for Google/Meta ads, local lead generation, and instant WhatsApp inquiries.</p>
+              <div class="chip-row"><span class="chip">Ads Ready</span><span class="chip">High Conversion</span></div>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="svc-media">
+              <img src="https://i.ibb.co/GvNbG28S/Automation-crm.png" alt="CRM &amp; AI Automations" loading="lazy" />
+              <div class="svc-emoji">🤖</div>
+            </div>
+            <div class="svc-body">
+              <h3>HubSpot CRM &amp; AI Automations</h3>
+              <p>CRM pipelines, Official Meta Instagram Auto-DM, WhatsApp/Email routing, Google Sheets lead sync, and self-hosted n8n workflows.</p>
+              <div class="chip-row"><span class="chip">n8n</span><span class="chip">HubSpot</span><span class="chip">Meta API</span></div>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="svc-media">
+              <img src="https://i.ibb.co/DP51zrLg/speed.jpg" alt="Speed Optimization &amp; SEO" loading="lazy" />
+              <div class="svc-emoji">⚡</div>
+            </div>
+            <div class="svc-body">
+              <h3>Speed, Security &amp; SEO</h3>
+              <p>Core Web Vitals boost (32 → 92+), 301/410 technical SEO fixes, JSON-LD schema, GSC indexing, and Local Google Business ranking.</p>
+              <div class="chip-row"><span class="chip">90+ Speed</span><span class="chip">Schema</span><span class="chip">Local SEO</span></div>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="svc-media" style="background: linear-gradient(135deg, #27151A, #0D1016);">
+              <svg width="88" height="88" viewBox="0 0 64 64" fill="none" style="position:relative;z-index:1;">
+                <rect x="8" y="12" width="48" height="40" rx="10" stroke="#FF4B3A" stroke-width="3.5"/>
+                <polygon points="26,22 44,32 26,42" fill="#FFE600"/>
+              </svg>
+              <div class="svc-emoji">🎬</div>
+            </div>
+            <div class="svc-body">
+              <h3>Viral Reels &amp; Video Editing</h3>
+              <p>High-retention 9:16 Instagram Reels &amp; YouTube Shorts with punchy hooks, yellow-highlight synced captions, Hindi voiceover, and FFmpeg automation.</p>
+              <div class="chip-row"><span class="chip">9:16 HD</span><span class="chip">Auto Captions</span></div>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="svc-media" style="background: linear-gradient(135deg, #23210D, #0D1016);">
+              <svg width="84" height="84" viewBox="0 0 64 64" fill="none" style="position:relative;z-index:1;">
+                <path d="M22 18L8 32L22 46" stroke="#FFE600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M42 18L56 32L42 46" stroke="#FFE600" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M36 10L28 54" stroke="#FF4B3A" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <div class="svc-emoji">🎨</div>
+            </div>
+            <div class="svc-body">
+              <h3>Logo Design &amp; Brand Kits</h3>
+              <p>Clean, modern, circle-crop-ready logos, Instagram profile kits, highlight covers, and cohesive brand identity systems built for mobile screens.</p>
+              <div class="chip-row"><span class="chip">Logo + SVG</span><span class="chip">IG Brand Kit</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE INSTAGRAM AUTO-DM SHOWCASE -->
+    <section id="automation" class="reveal">
+      <div class="container">
+        <div class="pipeline-box">
+          <div>
+            <span class="sec-tag">Interactive Auto-DM System</span>
+            <h2 style="font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: 12px;">Comment a Keyword.<br/>Get Instant Help in DM.</h2>
+            <p style="color: var(--muted); margin-bottom: 20px;">Click any keyword on the right to preview what our Official Meta Graph API + n8n workflow sends automatically — zero password sharing, 100% ban-safe.</p>
+            <a href="https://www.instagram.com/thecodecraftlabs/" target="_blank" rel="noopener" class="btn btn-coral">Follow @thecodecraftlabs ↗</a>
+
+            <div class="dm-preview" id="dmPreview">
+              <small>Live Auto-DM Preview • Keyword: AUTO</small>
+              Hey @friend! Yeh raha FREE AI Viral Reel Automation Script (Python + FFmpeg). Agar apne page ke liye set karwana ho to reply karo "SETUP"!
+            </div>
+          </div>
+
+          <div class="kw-list">
+            <div class="kw-item active" onclick="showDM(this, 'AUTO', 'Hey @friend! Yeh raha FREE AI Viral Reel Automation Script (Python + FFmpeg). Agar apne page ke liye set karwana ho to reply karo &quot;SETUP&quot;!')">
+              <span class="kw-badge yellow">AUTO</span><span>FREE AI Reel Automation Script</span>
+            </div>
+            <div class="kw-item" onclick="showDM(this, 'WEB', 'Hey @friend! Website ya Landing Page banwana hai? Apne business ka naam aur type bata do — best plan aur quote bhejta hoon!')">
+              <span class="kw-badge">WEB</span><span>Website Plan &amp; Live Quote</span>
+            </div>
+            <div class="kw-item" onclick="showDM(this, 'SEO', 'Hey @friend! Free 3-point Google SEO &amp; speed audit chahiye? Apni website link ya Google Business name bhej do!')">
+              <span class="kw-badge yellow">SEO</span><span>Free 3-Point Google SEO Audit</span>
+            </div>
+            <div class="kw-item" onclick="showDM(this, 'LOGO', 'Hey @friend! Clean modern Logo + IG Brand Kit chahiye? Brand ka naam aur niche bata do — 2 concepts share karta hoon!')">
+              <span class="kw-badge">LOGO</span><span>2 Fresh Brand Logo Concepts</span>
+            </div>
+            <div class="kw-item" onclick="showDM(this, 'REEL', 'Hey @friend! Fast-cut AI Reels editing &amp; auto-posting chahiye? Apna page link bhejo — samples + monthly pack bhejta hoon!')">
+              <span class="kw-badge yellow">REEL</span><span>Monthly Reels Pack &amp; Samples</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL CLIENT PROJECTS (ALL 5 original + MedicalGFE preserved!) -->
+    <section id="projects" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Client Portfolio</span>
+          <h2>Projects &amp; Active Client Work</h2>
+          <p>Every client platform we've built, optimized, or actively maintain across SaaS, Healthcare, Hospitality, Conferences, and Automation.</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterProjects('all', this)">All Work (6)</button>
+          <button class="filter-btn" onclick="filterProjects('medical', this)">SaaS / Medical</button>
+          <button class="filter-btn" onclick="filterProjects('hospitality', this)">Hospitality &amp; Real Estate</button>
+          <button class="filter-btn" onclick="filterProjects('automation', this)">AI &amp; Conference</button>
+        </div>
+
+        <div class="projects-grid">
+          <div class="project-card" data-cat="medical">
+            <div>
+              <span class="proj-type">US B2B SaaS / MedSpa <span class="proj-badge-live">● Currently Working</span></span>
+              <h3>MedicalGFE</h3>
+              <p>Active technical SEO, Core Web Vitals optimization, 301/410 redirect architecture, JSON-LD schema, directory listings, and ongoing platform updates.</p>
+            </div>
+            <a class="btn btn-primary" href="https://medicalgfe.com/" target="_blank" rel="noopener">View Live Site ↗</a>
+          </div>
+
+          <div class="project-card" data-cat="medical">
+            <div>
+              <span class="proj-type">Clinic &amp; Healthcare</span>
+              <h3>Dr. Falke Medical</h3>
+              <p>Mobile-first medical website with appointment booking flow, local SEO foundation, analytics setup, and fast user experience.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://drfalke.in/" target="_blank" rel="noopener">View Live Site ↗</a>
+          </div>
+
+          <div class="project-card" data-cat="hospitality">
+            <div>
+              <span class="proj-type">Real Estate &amp; Villa Rentals</span>
+              <h3>Bungalows in Lonavala</h3>
+              <p>Commercial villa rental and lead generation platform built for quick mobile browsing and direct booking inquiries.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://www.bungalowsinlonavala.com/" target="_blank" rel="noopener">View Live Site ↗</a>
+          </div>
+
+          <div class="project-card" data-cat="hospitality">
+            <div>
+              <span class="proj-type">Hospitality &amp; Travel</span>
+              <h3>Hotels in Spiti Valley</h3>
+              <p>Hotel booking experience integrated with inquiry capture and CRM automation workflow for travel leads.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://hotelspitivalley.com/" target="_blank" rel="noopener">View Client Link ↗</a>
+          </div>
+
+          <div class="project-card" data-cat="automation">
+            <div>
+              <span class="proj-type">Conference Platform</span>
+              <h3>INBIX 2025 Conference</h3>
+              <p>Bioinformatics conference platform built for structured event information, schedules, and participant access.</p>
+            </div>
+            <a class="btn btn-secondary" href="https://inbix2025.icmrnirth.org/" target="_blank" rel="noopener">View Client Link ↗</a>
+          </div>
+
+          <div class="project-card" data-cat="automation">
+            <div>
+              <span class="proj-type">AI Content &amp; Automation Lab</span>
+              <h3>CodeCraft Reel Automation</h3>
+              <p>Automated Python + FFmpeg 1080×1920 Reel engine with Hindi voiceover, kinetic yellow captions, and n8n Official Meta Auto-DM.</p>
+            </div>
+            <a class="btn btn-coral" href="https://www.instagram.com/thecodecraftlabs/" target="_blank" rel="noopener">See on Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING PACKAGES -->
+    <section id="pricing" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Transparent Pricing</span>
+          <h2>Simple Packages for Indian Businesses</h2>
+          <p>Start with a single service or launch your full digital engine with the 2027 Growth Bundle.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <span class="price-tag">Quick Brand Launch</span>
+            <h3>Logo &amp; Brand Starter</h3>
+            <div class="price-amount">₹999 <small>onwards</small></div>
+            <ul class="price-list">
+              <li>Clean Circle-Crop Ready Logo</li>
+              <li>Instagram Bio &amp; Highlights Kit</li>
+              <li>2 Revision Rounds</li>
+              <li>High-Res PNG + SVG Source</li>
+            </ul>
+            <a href="https://api.whatsapp.com/send?phone=919074827704&text=Hi!%20I%20want%20the%20Logo%20%26%20Brand%20Starter%20package." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Get Started</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="price-tag">★ Best Value Bundle</span>
+            <h3>2027 Growth Bundle</h3>
+            <div class="price-amount">₹19,999 <small>complete setup</small></div>
+            <ul class="price-list">
+              <li>Mobile-First Website + WhatsApp CTA</li>
+              <li>Technical &amp; Local SEO + Schema</li>
+              <li>Clean Brand Logo + IG Kit</li>
+              <li>Official IG Auto-DM + n8n Lead Sheet</li>
+              <li>2 Launch Reels Edited &amp; Ready</li>
+            </ul>
+            <a href="https://api.whatsapp.com/send?phone=919074827704&text=Hi!%20I%20want%20the%20Complete%202027%20Growth%20Bundle." target="_blank" rel="noopener" class="btn btn-primary btn-full">Claim This Bundle</a>
+          </div>
+
+          <div class="price-card">
+            <span class="price-tag">Autopilot Growth</span>
+            <h3>Automation &amp; Reels</h3>
+            <div class="price-amount">₹4,999 <small>setup / mo pack</small></div>
+            <ul class="price-list">
+              <li>Official Meta Graph API Auto-DM</li>
+              <li>HubSpot / Google Sheet Lead Sync</li>
+              <li>Fast-Cut Viral Reels Editing</li>
+              <li>Ban-Safe Post Scheduling</li>
+            </ul>
+            <a href="https://api.whatsapp.com/send?phone=919074827704&text=Hi!%20I%20want%20IG%20Automation%20%26%20Reels%20Editing." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Automate Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS (All original client reviews preserved) -->
+    <section id="testimonials" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Client Testimonials</span>
+          <h2>Trusted by Growing Businesses</h2>
+        </div>
+        <div class="test-grid">
+          <div class="test-card">
+            <div class="stars">★★★★★</div>
+            <p>“Website speed went from 32 to 92. Amazing work!”</p>
+            <strong style="color: var(--yellow);">— Amit Yadav</strong>
+          </div>
+          <div class="test-card">
+            <div class="stars">★★★★★</div>
+            <p>“Super clean UI + very fast delivery. Loved it.”</p>
+            <strong style="color: var(--yellow);">— Priya Singh</strong>
+          </div>
+          <div class="test-card">
+            <div class="stars">★★★★★</div>
+            <p>“Automation saved us 20+ hours every week.”</p>
+            <strong style="color: var(--yellow);">— Rahul Verma</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIRING ROLES (All original roles preserved) -->
+    <section id="hiring" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Join Our Team</span>
+          <h2>We Are Hiring</h2>
+          <p>Learn and ship real-world projects across web, SEO, AI automation, and digital marketing.</p>
+        </div>
+
+        <div class="roles-grid">
+          <div class="job-box">
+            <h3>Web Developer (Internship)</h3>
+            <p>Work on real-life client websites, speed optimization, and modern UI builds.</p>
+          </div>
+          <div class="job-box">
+            <h3>SEO Executive</h3>
+            <p>Handle live technical &amp; local SEO campaigns, GSC audits, and ranking growth.</p>
+          </div>
+          <div class="job-box">
+            <h3>Digital Marketing &amp; Reels Intern</h3>
+            <p>Learn ads, viral Reels scripting/editing, Instagram growth, and AI campaigns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-tag">Quick Answers</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>Is your Instagram Auto-DM setup safe for my account?</summary>
+            <p>Yes — we exclusively use the Official Meta Instagram Graph API with self-hosted n8n workflows. Zero unofficial bots and zero password sharing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How fast do you deliver a website, logo, or automation?</summary>
+            <p>Logos &amp; brand kits take 24–48 hours. Automations go live in 2–4 days. Full websites &amp; landing pages typically launch in 5–10 days.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I request a free demo or audit first?</summary>
+            <p>Absolutely! Tap the WhatsApp button or submit the Contact form below with your website/Instagram link for a quick 3-point audit.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & APPLY FORMS (All fields properly named for FormSubmit!) -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="dual-grid">
+          <div class="form-card">
+            <h3>Contact Us / Start a Project</h3>
+            <p>Tell us about your website, SEO, CRM, automation, reels, or logo project.</p>
+            <form action="https://formsubmit.co/thecodecraft97G@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New Project Lead — The Code Craft Labs" />
+              <input type="text" name="fullname" placeholder="Your Name" required />
+              <input type="email" name="email" placeholder="Email Address" required />
+              <input type="tel" name="phone" placeholder="WhatsApp Number (+91...)" required />
+              <select name="service" required>
+                <option value="">Select Service</option>
+                <option value="Website Development">Website Development &amp; Maintenance</option>
+                <option value="Landing Page">High-Converting Landing Page</option>
+                <option value="HubSpot CRM & AI Automation">HubSpot CRM / n8n AI Automation</option>
+                <option value="Speed & SEO">Speed Boost &amp; Technical/Local SEO</option>
+                <option value="Viral Reels Editing">Viral Reels &amp; Video Editing</option>
+                <option value="Logo Design & Branding">Logo Design &amp; Brand Kit</option>
+                <option value="2027 Complete Growth Bundle">2027 Complete Growth Bundle</option>
+              </select>
+              <textarea name="message" rows="4" placeholder="Your Project Details..." required></textarea>
+              <button type="submit" class="btn btn-primary btn-full">Send Message →</button>
+            </form>
+          </div>
+
+          <div class="form-card" id="apply">
+            <h3>Apply Now</h3>
+            <p>Submit your resume and skills to join The Code Craft Labs.</p>
+            <form action="https://formsubmit.co/thecodecraft97G@gmail.com" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="_subject" value="New Internship Application — The Code Craft Labs" />
+              <input type="text" name="applicant_name" placeholder="Full Name" required />
+              <input type="email" name="email" placeholder="Email Address" required />
+              <select name="role" required>
+                <option value="">Select Role</option>
+                <option value="Web Developer Intern">Web Developer Intern</option>
+                <option value="SEO Executive">SEO Executive</option>
+                <option value="Digital Marketing Intern">Digital Marketing &amp; Reels Intern</option>
+              </select>
+              <input type="file" name="Resume" accept=".pdf,.doc,.docx" required />
+              <textarea name="message" rows="4" placeholder="Tell us about your skills..." required></textarea>
+              <button type="submit" class="btn btn-secondary btn-full">Submit Application</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <div>© 2027 <strong>The Code Craft Labs</strong> — Web, SEO, CRM &amp; AI Automation Solutions</div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="https://www.instagram.com/thecodecraftlabs/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://api.whatsapp.com/send?phone=919074827704" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:thecodecraft97G@gmail.com">thecodecraft97G@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CONTACT BUTTONS -->
+  <div class="floating">
+    <a class="float-btn wa" href="https://api.whatsapp.com/send?phone=919074827704&text=Hi%20I%20want%20a%20website" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+    <a class="float-btn call" href="tel:+919074827704" aria-label="Call Us">📞</a>
+    <a class="float-btn mail" href="mailto:thecodecraft97G@gmail.com" aria-label="Email Us">✉</a>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navMenu').classList.toggle('active');
+    }
+    function closeMenu() {
+      document.getElementById('navMenu').classList.remove('active');
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scrollProgress').style.width = pct + '%';
+    });
+
+    // Smooth Scroll Reveal (No external CDN dependency!)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Interactive Project Filter
+    function filterProjects(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-card').forEach((card) => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Interactive Auto-DM Keyword Preview
+    function showDM(el, kw, msg) {
+      document.querySelectorAll('.kw-item').forEach((i) => i.classList.remove('active'));
+      el.classList.add('active');
+      const box = document.getElementById('dmPreview');
+      box.innerHTML = `<small>Live Auto-DM Preview • Keyword: ${kw}</small>${msg}`;
+    }
+  </script>
+</body>
+</html>
